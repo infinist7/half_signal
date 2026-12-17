@@ -1,0 +1,182 @@
+# 감시 대상 정의. 소스 검증: scripts/verify_sources.py
+#
+# id      : 내부 고유 키 (캐시 파일명·알림 상태 키로 사용 — 변경 금지)
+# type    : index | stock  (stock은 향후 확장용)
+# sources : 앞에서부터 시도. 첫 번째 소스가 이력 원천(최초 시드)이며,
+#           이후 소스는 캐시에 최근분을 덧붙이는 fallback 용도로만 쓰인다.
+# history_note : 소스에 없는 과거 고점 등 대시보드에 표시할 주석 (선택)
+# etfs    : 해당 지수를 추종하는 대표 ETF. 알림 메시지에만 포함 (선택)
+
+items:
+  - id: SPX
+    name: S&P 500
+    name_ko: S&P500
+    country: US
+    type: index
+    etfs:
+      - { ticker: "SPY", name: "SPDR S&P 500", listed: 미국 }
+      - { ticker: "360750", name: "TIGER 미국S&P500", listed: 한국 }
+    sources:
+      - { provider: yfinance, symbol: "^GSPC" }
+      - { provider: fdr, symbol: "US500" }
+
+  - id: NDX
+    name: Nasdaq 100
+    name_ko: 나스닥100
+    country: US
+    type: index
+    etfs:
+      - { ticker: "QQQ", name: "Invesco QQQ", listed: 미국 }
+      - { ticker: "133690", name: "TIGER 미국나스닥100", listed: 한국 }
+    sources:
+      - { provider: yfinance, symbol: "^NDX" }
+
+  - id: KOSPI
+    name: KOSPI
+    name_ko: 코스피
+    country: KR
+    type: index
+    history_note: "1995-05 이전 이력 없음 (1994 고점 미포함)"
+    etfs:
+      - { ticker: "069500", name: "KODEX 200", listed: 한국, note: "KOSPI200 추종" }
+      - { ticker: "226490", name: "KODEX 코스피", listed: 한국, note: "KOSPI 추종, 거래대금 작음" }
+    sources:
+      - { provider: fdr, symbol: "KS11" }
+      - { provider: yfinance, symbol: "^KS11" }
+      - { provider: naver, symbol: "KOSPI" }
+
+  - id: KOSDAQ
+    name: KOSDAQ
+    name_ko: 코스닥
+    country: KR
+    type: index
+    etfs:
+      - { ticker: "229200", name: "KODEX 코스닥150", listed: 한국, note: "코스닥150 추종" }
+    sources:
+      - { provider: fdr, symbol: "KQ11" }        # 2000-03 고점을 가진 유일한 소스
+      - { provider: yfinance, symbol: "^KQ11" }
+      - { provider: naver, symbol: "KOSDAQ" }
+
+  - id: N225
+    name: Nikkei 225
+    name_ko: 닛케이225
+    country: JP
+    type: index
+    etfs:
+      - { ticker: "1321.T", name: "NEXT FUNDS 닛케이225", listed: 일본 }
+      - { ticker: "241180", name: "TIGER 일본니케이225", listed: 한국 }
+    sources:
+      - { provider: yfinance, symbol: "^N225" }
+      - { provider: fdr, symbol: "N225" }
+
+  - id: SSE
+    name: Shanghai Composite
+    name_ko: 상해종합
+    country: CN
+    type: index
+    etfs:
+      - { ticker: "510210.SS", name: "Fullgoal 상해종합 ETF", listed: 중국 }
+      - { ticker: "ASHR", name: "Xtrackers Harvest CSI300", listed: 미국, note: "CSI300 추종" }
+    sources:
+      - { provider: yfinance, symbol: "000001.SS" }
+      - { provider: fdr, symbol: "SSEC" }
+
+  - id: HSI
+    name: Hang Seng
+    name_ko: 항셍
+    country: HK
+    type: index
+    etfs:
+      - { ticker: "2800.HK", name: "Tracker Fund of Hong Kong", listed: 홍콩 }
+    sources:
+      - { provider: yfinance, symbol: "^HSI" }
+      - { provider: fdr, symbol: "HSI" }
+
+  - id: TWII
+    name: TAIEX
+    name_ko: 대만 가권
+    country: TW
+    type: index
+    history_note: "1997-07 이전 이력 없음 (1990 고점 미포함)"
+    etfs:
+      - { ticker: "0050.TW", name: "Yuanta 대만50", listed: 대만, note: "대만50 추종" }
+      - { ticker: "EWT", name: "iShares MSCI Taiwan", listed: 미국, note: "MSCI 대만 추종" }
+    sources:
+      - { provider: yfinance, symbol: "^TWII" }
+
+  - id: NIFTY
+    name: Nifty 50
+    name_ko: 니프티50
+    country: IN
+    type: index
+    etfs:
+      - { ticker: "NIFTYBEES.NS", name: "Nippon India Nifty 50 BeES", listed: 인도 }
+      - { ticker: "453810", name: "KODEX 인도Nifty50", listed: 한국 }
+    sources:
+      - { provider: yfinance, symbol: "^NSEI" }
+
+  - id: DAX
+    name: DAX
+    name_ko: 독일 DAX
+    country: DE
+    type: index
+    etfs:
+      - { ticker: "EXS1.DE", name: "iShares Core DAX", listed: 독일 }
+    sources:
+      - { provider: yfinance, symbol: "^GDAXI" }
+
+  - id: FTSE
+    name: FTSE 100
+    name_ko: 영국 FTSE100
+    country: GB
+    type: index
+    etfs:
+      - { ticker: "ISF.L", name: "iShares Core FTSE 100", listed: 영국 }
+    sources:
+      - { provider: yfinance, symbol: "^FTSE" }
+
+  - id: CAC
+    name: CAC 40
+    name_ko: 프랑스 CAC40
+    country: FR
+    type: index
+    etfs:
+      - { ticker: "CAC.PA", name: "Amundi CAC 40", listed: 프랑스 }
+    sources:
+      - { provider: yfinance, symbol: "^FCHI" }
+      - { provider: fdr, symbol: "FCHI" }
+
+  - id: SX5E
+    name: Euro Stoxx 50
+    name_ko: 유로스톡스50
+    country: EU
+    type: index
+    history_note: "2007-03 이전 이력 없음 (2000 고점 미포함)"
+    etfs:
+      - { ticker: "FEZ", name: "SPDR EURO STOXX 50", listed: 미국 }
+      - { ticker: "EXW1.DE", name: "iShares Core EURO STOXX 50", listed: 독일 }
+    sources:
+      - { provider: yfinance, symbol: "^STOXX50E" }
+
+  - id: BVSP
+    name: Bovespa
+    name_ko: 브라질 보베스파
+    country: BR
+    type: index
+    etfs:
+      - { ticker: "BOVA11.SA", name: "iShares Ibovespa", listed: 브라질 }
+      - { ticker: "EWZ", name: "iShares MSCI Brazil", listed: 미국, note: "MSCI 브라질 추종, 거래대금 큼" }
+    sources:
+      - { provider: yfinance, symbol: "^BVSP" }
+
+  - id: VNI
+    name: VN-Index
+    name_ko: 베트남 VN지수
+    country: VN
+    type: index
+    history_note: "2017-08 이전 이력 없음 (2007 고점 미포함)"
+    etfs:
+      - { ticker: "E1VFVN30.VN", name: "DCVFM VN30 ETF", listed: 베트남, note: "VN30 추종" }
+      - { ticker: "245710", name: "ACE 베트남VN30(합성)", listed: 한국, note: "VN30 추종" }
+    sources:
+      - { provider: vndirect, symbol: "VNINDEX" }

@@ -1,0 +1,19 @@
+[project]
+name = "half-signal"
+version = "0.1.0"
+description = "Dashboard + alerts: which major stock indices are down 50% from their peak?"
+requires-python = ">=3.11"
+dependencies = [
+    "finance-datareader>=0.9.96",
+    "pandas>=2.2",
+    "pyyaml>=6.0",
+    "requests>=2.34.2",
+    "yfinance>=0.2.66",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["uv_build>=0.11.19,<0.12.0"]
+build-backend = "uv_build"

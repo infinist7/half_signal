@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>반토막 신호 — 고점 대비 -50% 감시</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="viz-root">
+    <header class="top">
+      <div>
+        <h1>반토막 신호</h1>
+        <p class="sub">주요국 대표 지수가 최고점 대비 반토막(-50%)에 닿았는가</p>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="고점 기준 기간">
+        <button role="radio" data-period="ath">역사상 최고점</button>
+        <button role="radio" data-period="10y">최근 10년</button>
+        <button role="radio" data-period="5y">최근 5년</button>
+      </div>
+    </header>
+
+    <section id="answer" class="answer" aria-live="polite"></section>
+
+    <section class="board">
+      <div class="legend" aria-hidden="true">
+        <span><i class="sw sw-hit"></i>도달 — 당일 저가 ≤ 고점 -50%</span>
+        <span><i class="sw sw-near"></i>접근 — 종가 ≤ 고점 -40%</span>
+        <span><i class="sw-low"></i>당일 저가 위치</span>
+      </div>
+      <table id="tbl">
+        <thead>
+          <tr>
+            <th data-sort="name" scope="col">지수</th>
+            <th data-sort="close" scope="col" class="num">종가</th>
+            <th scope="col" class="num">고점</th>
+            <th data-sort="dd" scope="col" class="dd-col"><span class="lbl">고점 대비 (종가)</span>
+              <div class="ddbar axis" aria-hidden="true"><div class="track">
+                <span style="left:0">0</span><span style="left:50%">-40</span><span style="left:62.5%">-50</span><span style="left:100%">-80%</span>
+              </div><span class="val"></span></div>
+            </th>
+            <th data-sort="ddlow" scope="col" class="num">저가 기준</th>
+            <th scope="col" class="spark-col">1년 추이 <span class="muted">(역사상 고점 대비)</span></th>
+            <th scope="col">상태</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <footer id="foot" class="foot"></footer>
+  </div>
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

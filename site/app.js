@@ -51,7 +51,7 @@ function renderAnswer() {
   const nears = items.filter((it) => P(it).level === "near").sort((a, b) => P(a).dd_close - P(b).dd_close);
   const el = $("#answer");
   el.classList.toggle("yes", hits.length > 0);
-  const a = hits.length ? `예 — ${hits.length}개 지수가 -50%에 닿았습니다` : "아니오 — -50%에 닿은 지수가 없습니다";
+  const a = hits.length ? `${hits.length}개 지수가 -50%에 닿았습니다` : "-50%에 닿은 지수가 없습니다";
   const names = hits.map((it) => `${esc(it.name_ko)} ${pct(P(it).dd_low)}`).join(" · ");
   const nearTxt = nears.length
     ? `-40% 접근 ${nears.length}개<br>${nears.map((it) => `${esc(it.name_ko)} ${pct(P(it).dd_close)}`).join(" · ")}`

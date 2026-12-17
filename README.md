@@ -10,17 +10,6 @@
   - 종가가 -40% 위로 회복하면 재무장
 - 고점 = 기간 내 **장중 고가** 최댓값
 
-## 로컬 실행
-
-```bash
-uv sync
-uv run pytest -q
-uv run python -m half_signal.main --dry-run     # 알림은 콘솔 출력만, 상태 저장 안 함
-uv run python -m http.server 8000 -d site       # http://localhost:8000
-```
-
-옵션: `--no-alerts` (알림 처리 생략), `--only KOSPI KOSDAQ` (일부만, 이 경우 data.json도 해당 항목만 포함), `-v`
-
 ## 구조
 
 | 경로 | 내용 |
@@ -31,19 +20,3 @@ uv run python -m http.server 8000 -d site       # http://localhost:8000
 | `state/alert_state.json` | 알림 발송 상태 (커밋 대상) |
 | `site/` | 정적 대시보드 (`data.json`은 실행 시 생성) |
 
-## 배포 (GitHub Actions + Pages)
-
-1. 저장소를 push (이 폴더가 저장소 루트)
-2. Settings → Pages → Source: **GitHub Actions**
-   Settings → Actions → General → Workflow permissions: **Read and write** (알림 상태·캐시 커밋용)
-3. Settings → Secrets and variables → Actions
-   - Secrets: `SLACK_WEBHOOK_URL`, `SMTP_HOST`, `SMTP_PORT`(기본 587, 465면 SSL), `SMTP_USER`, `SMTP_PASSWORD`, `ALERT_EMAIL_TO`(쉼표 구분)
-   - Variables: `DASHBOARD_URL` (알림 메시지에 들어갈 Pages 주소)
-   - 설정하지 않은 채널은 건너뜀
-   - Slack webhook URL·SMTP 비밀번호는 **반드시 Secrets로만** 등록. 코드·설정 파일·`.env`에 넣고 커밋하지 말 것
-4. Actions → half-signal → Run workflow 로 첫 실행. 첫 실행은 개별 알림 없이 **현재 상태 요약 1회**만 발송
-5. 이후 평일 KST 20:00, 07:30 자동 실행
-
-주의
-- VN지수 소스(VNDirect)는 비공식 API — GitHub Actions(해외 IP)에서 접근되는지 첫 실행 로그로 확인
-- 저장소 활동이 60일 없으면 GitHub가 schedule을 비활성화할 수 있음 → Actions 탭에서 다시 활성화

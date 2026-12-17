@@ -1,0 +1,109 @@
+{
+  "items": {
+    "BVSP": {
+      "warned": false,
+      "hit": false,
+      "warned_at": null,
+      "hit_at": null,
+      "last_asof": "2026-12-16"
+    },
+    "CAC": {
+      "warned": false,
+      "hit": false,
+      "warned_at": null,
+      "hit_at": null,
+      "last_asof": "2026-12-16"
+    },
+    "DAX": {
+      "warned": false,
+      "hit": false,
+      "warned_at": null,
+      "hit_at": null,
+      "last_asof": "2026-12-16"
+    },
+    "FTSE": {
+      "warned": false,
+      "hit": false,
+      "warned_at": null,
+      "hit_at": null,
+      "last_asof": "2026-12-16"
+    },
+    "HSI": {
+      "warned": false,
+      "hit": false,
+      "warned_at": null,
+      "hit_at": null,
+      "last_asof": "2026-12-17"
+    },
+    "KOSDAQ": {
+      "warned": true,
+      "hit": true,
+      "warned_at": "2026-12-17",
+      "hit_at": "2026-12-17",
+      "last_asof": "2026-12-17"
+    },
+    "KOSPI": {
+      "warned": true,
+      "hit": false,
+      "warned_at": "2026-12-17",
+      "hit_at": null,
+      "last_asof": "2026-12-17"
+    },
+    "N225": {
+      "warned": false,
+      "hit": false,
+      "warned_at": null,
+      "hit_at": null,
+      "last_asof": "2026-12-17"
+    },
+    "NDX": {
+      "warned": false,
+      "hit": false,
+      "warned_at": null,
+      "hit_at": null,
+      "last_asof": "2026-12-16"
+    },
+    "NIFTY": {
+      "warned": false,
+      "hit": false,
+      "warned_at": null,
+      "hit_at": null,
+      "last_asof": "2026-12-17"
+    },
+    "SPX": {
+      "warned": false,
+      "hit": false,
+      "warned_at": null,
+      "hit_at": null,
+      "last_asof": "2026-12-16"
+    },
+    "SSE": {
+      "warned": false,
+      "hit": false,
+      "warned_at": null,
+      "hit_at": null,
+      "last_asof": "2026-12-17"
+    },
+    "SX5E": {
+      "warned": false,
+      "hit": false,
+      "warned_at": null,
+      "hit_at": null,
+      "last_asof": "2026-12-16"
+    },
+    "TWII": {
+      "warned": false,
+      "hit": false,
+      "warned_at": null,
+      "hit_at": null,
+      "last_asof": "2026-12-17"
+    },
+    "VNI": {
+      "warned": false,
+      "hit": false,
+      "warned_at": null,
+      "hit_at": null,
+      "last_asof": "2026-12-17"
+    }
+  }
+}

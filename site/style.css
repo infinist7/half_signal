@@ -93,7 +93,6 @@ h1 { font-size: 22px; margin: 0; font-weight: 650; letter-spacing: -0.01em; }
 .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
 .sw-hit { background: var(--bar-hit); }
 .sw-near { background: var(--bar-near); }
-.sw-low { width: 2px; height: 14px; background: var(--text-primary); display: inline-block; }
 
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th {
@@ -125,7 +124,6 @@ svg text { font-family: inherit; font-size: 11px; fill: var(--text-secondary); f
 svg .val { fill: var(--text-primary); font-weight: 600; font-size: 12px; }
 svg .ref { stroke: var(--axis); stroke-width: 1; }
 svg .ref-hit { stroke: var(--bar-hit); stroke-width: 1; opacity: 0.6; }
-svg .lowmark { stroke: var(--text-primary); stroke-width: 2; stroke-linecap: round; }
 svg .spark-line { fill: none; stroke: var(--spark); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
 svg .spark-dot { fill: var(--text-primary); stroke: var(--surface-1); stroke-width: 2; }
 svg .hit-area { fill: transparent; cursor: crosshair; }
@@ -175,7 +173,7 @@ svg .hit-area { fill: transparent; cursor: crosshair; }
 @media (forced-colors: active) {
   tr.lvl-hit td:first-child, tr.lvl-near td:first-child { border-left: 3px solid CanvasText; }
   /* backgrounds are stripped in forced-colors: keep bars and markers visible; state is carried by the badge */
-  .track .fill.fill, .track .lowmark, .legend .sw, .legend .sw-low, .badge .ic { forced-color-adjust: none; background: CanvasText; color: Canvas; }
+  .track .fill.fill, .legend .sw, .badge .ic { forced-color-adjust: none; background: CanvasText; color: Canvas; }
   .track .fill.fill.normal { background: GrayText; }
 }
 
@@ -189,7 +187,6 @@ svg .hit-area { fill: transparent; cursor: crosshair; }
 .track .ref { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid var(--axis); }
 .track .ref.r50 { border-left-color: var(--bar-hit); opacity: 0.7; }
 .track::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1px solid var(--axis); }
-.track .lowmark { position: absolute; top: 2px; height: 18px; width: 2px; margin-left: -1px; background: var(--text-primary); border-radius: 1px; box-shadow: 0 0 0 1px var(--surface-1); }
 .ddbar .val { flex: none; width: 58px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
 .c-spark svg { color: var(--text-secondary); }
 .ddbar.axis { margin-top: 4px; }

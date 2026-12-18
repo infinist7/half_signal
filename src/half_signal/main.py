@@ -9,7 +9,7 @@ import os
 from datetime import datetime, timezone
 
 from . import alerts
-from .compute import HIT_LOW, NEAR_CLOSE, PERIODS, all_periods, ath_drawdown_spark
+from .compute import HIT_LOW, NEAR_LOW, PERIODS, all_periods, ath_drawdown_spark
 from .config import SITE_DATA_PATH, STATE_PATH, load_watchlist
 from .fetch import update_history
 from .notify import Notifier
@@ -53,7 +53,7 @@ def run(dry_run: bool = False, no_alerts: bool = False, only: list[str] | None =
                 ath.peak, ath.peak_date, ath.dd_close, ath.dd_low,
                 tuple(e.label() for e in item.etfs)))
         print(f"OK   {item.id:7s} {rec['asof']} close={rec['close']:>12,.2f} "
-              f"ATH dd={ath.dd_close:7.1%} low={ath.dd_low:7.1%} [{ath.level}] via {h.source or 'cache'}")
+              f"ATH dd_low={ath.dd_low:7.1%} (close {ath.dd_close:7.1%}) [{ath.level}] via {h.source or 'cache'}")
 
     if not no_alerts:
         notifier = Notifier(dry_run=dry_run)
@@ -83,8 +83,8 @@ def build_site_data(items: list[dict]) -> dict:
         }
     return {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "thresholds": {"near_close": NEAR_CLOSE, "hit_low": HIT_LOW,
-                       "alert_warn": alerts.WARN_CLOSE, "alert_reset": alerts.RESET_CLOSE},
+        "thresholds": {"near_low": NEAR_LOW, "hit_low": HIT_LOW,
+                       "alert_warn_low": alerts.WARN_LOW, "alert_reset_low": alerts.RESET_LOW},
         "summary": summary,
         "items": items,
     }

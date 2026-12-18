@@ -25,8 +25,7 @@
     <section class="board">
       <div class="legend" aria-hidden="true">
         <span><i class="sw sw-hit"></i>도달 — 당일 저가 ≤ 고점 -50%</span>
-        <span><i class="sw sw-near"></i>접근 — 종가 ≤ 고점 -40%</span>
-        <span><i class="sw-low"></i>당일 저가 위치</span>
+        <span><i class="sw sw-near"></i>접근 — 당일 저가 ≤ 고점 -40%</span>
       </div>
       <table id="tbl">
         <thead>
@@ -34,12 +33,12 @@
             <th data-sort="name" scope="col">지수</th>
             <th data-sort="close" scope="col" class="num">종가</th>
             <th scope="col" class="num">고점</th>
-            <th data-sort="dd" scope="col" class="dd-col"><span class="lbl">고점 대비 (종가)</span>
+            <th data-sort="dd" scope="col" class="dd-col"><span class="lbl">고점 대비 (저가)</span>
               <div class="ddbar axis" aria-hidden="true"><div class="track">
                 <span style="left:0">0</span><span style="left:50%">-40</span><span style="left:62.5%">-50</span><span style="left:100%">-80%</span>
               </div><span class="val"></span></div>
             </th>
-            <th data-sort="ddlow" scope="col" class="num">저가 기준</th>
+            <th data-sort="ddclose" scope="col" class="num">종가 기준 <span class="muted">(참고)</span></th>
             <th scope="col" class="spark-col">1년 추이 <span class="muted">(역사상 고점 대비)</span></th>
             <th scope="col">상태</th>
           </tr>

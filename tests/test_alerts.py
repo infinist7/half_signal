@@ -65,6 +65,17 @@ def test_no_reset_between_40_and_45():
     assert kinds == [["HIT"], [], []]
 
 
+def test_warn_judged_on_low_even_if_close_above_45():
+    _, kinds = run_series([(-0.30, -0.30), (-0.42, -0.45)])
+    assert kinds == [[], ["WARN"]]
+
+
+def test_reset_requires_low_above_40():
+    # close recovers above -40% but the intraday low is still below -> no re-arm
+    _, kinds = run_series([(-0.50, -0.52), (-0.38, -0.41), (-0.46, -0.46), (-0.39, -0.39), (-0.46, -0.46)])
+    assert kinds == [["HIT"], [], [], [], ["WARN"]]
+
+
 def test_same_asof_is_idempotent():
     entry = alerts.empty_entry()
     o = obs("2026-12-09", -0.46)

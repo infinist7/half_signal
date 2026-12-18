@@ -48,13 +48,13 @@ const P = (it) => it.periods[period];
 function renderAnswer() {
   const items = DATA.items.filter(ok);
   const hits = items.filter((it) => P(it).level === "hit").sort((a, b) => P(a).dd_low - P(b).dd_low);
-  const nears = items.filter((it) => P(it).level === "near").sort((a, b) => P(a).dd_close - P(b).dd_close);
+  const nears = items.filter((it) => P(it).level === "near").sort((a, b) => P(a).dd_low - P(b).dd_low);
   const el = $("#answer");
   el.classList.toggle("yes", hits.length > 0);
   const a = hits.length ? `${hits.length}개 지수가 -50%에 닿았습니다` : "-50%에 닿은 지수가 없습니다";
   const names = hits.map((it) => `${esc(it.name_ko)} ${pct(P(it).dd_low)}`).join(" · ");
   const nearTxt = nears.length
-    ? `-40% 접근 ${nears.length}개<br>${nears.map((it) => `${esc(it.name_ko)} ${pct(P(it).dd_close)}`).join(" · ")}`
+    ? `-40% 접근 ${nears.length}개<br>${nears.map((it) => `${esc(it.name_ko)} ${pct(P(it).dd_low)}`).join(" · ")}`
     : "-40% 접근 지수 없음";
   el.innerHTML = `
     <div class="hero" aria-hidden="true">${hits.length}</div>
@@ -70,8 +70,8 @@ function sortVal(it) {
   switch (sortKey) {
     case "name": return it.name_ko;
     case "close": return it.close;
-    case "ddlow": return P(it).dd_low;
-    default: return P(it).dd_close;
+    case "ddclose": return P(it).dd_close;
+    default: return P(it).dd_low;
   }
 }
 
@@ -92,17 +92,15 @@ function renderTable() {
 }
 
 function ddBar(p) {
-  const w = Math.min(-p.dd_close, SCALE_MAX) / SCALE_MAX * 100;
-  const lw = Math.min(-p.dd_low, SCALE_MAX) / SCALE_MAX * 100;
-  const clipped = -p.dd_close > SCALE_MAX ? " ›" : "";
+  const w = Math.min(-p.dd_low, SCALE_MAX) / SCALE_MAX * 100;
+  const clipped = -p.dd_low > SCALE_MAX ? " ›" : "";
   return `<div class="ddbar">
     <div class="track">
       <i class="ref r40" style="left:${0.4 / SCALE_MAX * 100}%"></i>
       <i class="ref r50" style="left:${0.5 / SCALE_MAX * 100}%"></i>
       <div class="fill ${p.level}" style="width:${Math.max(w, 0.6)}%"></div>
-      <i class="lowmark" style="left:${lw}%"></i>
     </div>
-    <span class="val">${pct(p.dd_close)}${clipped}</span>
+    <span class="val">${pct(p.dd_low)}${clipped}</span>
   </div>`;
 }
 
@@ -115,7 +113,7 @@ function spark(it) {
   const d = s.map(([, v], i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
   const last = s[s.length - 1];
   return `<svg width="${SPARK_W}" height="${SPARK_H}" viewBox="0 0 ${SPARK_W} ${SPARK_H}" role="img"
-      aria-label="${esc(it.name_ko)} 최근 1년 역사상 고점 대비 하락률, 최근 ${pct(last[1])}">
+      aria-label="${esc(it.name_ko)} 최근 1년 역사상 고점 대비 주간 최저가 하락률, 최근 ${pct(last[1])}">
     <line class="ref" x1="0" x2="${SPARK_W}" y1="0" y2="0"></line>
     <line class="ref-hit" x1="0" x2="${SPARK_W}" y1="${y(-0.5)}" y2="${y(-0.5)}"></line>
     <path class="spark-line" d="${d}"></path>
@@ -144,7 +142,7 @@ function rowHtml(it) {
     <td class="c-close num">${num(it.close)}${stale}<small>${shortDate(it.asof)}</small></td>
     <td class="c-peak num">${num(p.peak)}<small>${shortDate(p.peak_date)}</small></td>
     <td class="c-dd">${ddBar(p)}</td>
-    <td class="c-ddlow num">${pct(p.dd_low)}</td>
+    <td class="c-ddlow num">${pct(p.dd_close)}</td>
     <td class="c-spark">${spark(it)}</td>
     <td class="c-status">${badge(p)}</td>
   </tr>`;
@@ -170,9 +168,9 @@ function rowTip(it) {
   return `<b>${esc(it.name_ko)}</b> · ${esc(it.name)}<br>
     <div class="row"><span>기준</span><span>${PERIOD_LABEL[period]}</span></div>
     <div class="row"><span>고점 (고가)</span><span>${num(p.peak)} · ${p.peak_date}</span></div>
-    <div class="row"><span>종가 / 하락률</span><span>${num(it.close)} · ${pct(p.dd_close)}</span></div>
-    <div class="row"><span>저가 / 하락률</span><span>${num(it.low)} · ${pct(p.dd_low)}</span></div>
-    
+    <div class="row"><span>저가 / 하락률 (판정)</span><span>${num(it.low)} · ${pct(p.dd_low)}</span></div>
+    <div class="row"><span>종가 / 하락률 (참고)</span><span>${num(it.close)} · ${pct(p.dd_close)}</span></div>
+
     <div class="row"><span>데이터</span><span>${esc(it.source || "캐시")} · ${it.history_start?.slice(0, 4)}~</span></div>
     ${it.history_note ? `<div>${esc(it.history_note)}</div>` : ""}`;
 }
@@ -189,7 +187,7 @@ function bindRow(tr, it) {
     const i = Math.max(0, Math.min(s.length - 1, Math.round(((e.clientX - b.left) / b.width) * (s.length - 1))));
     const xx = (i / (s.length - 1)) * SPARK_W;
     xh.setAttribute("x1", xx); xh.setAttribute("x2", xx); xh.setAttribute("visibility", "visible");
-    showTip(`<b>${esc(it.name_ko)}</b> · 주간 종가<div class="row"><span>${s[i][0]}</span><span>${pct(s[i][1])}</span></div>
+    showTip(`<b>${esc(it.name_ko)}</b> · 주간 최저가<div class="row"><span>${s[i][0]}</span><span>${pct(s[i][1])}</span></div>
       <div class="muted">역사상 고점 대비</div>`, e);
   });
   svg.addEventListener("mouseleave", () => { xh.setAttribute("visibility", "hidden"); hideTip(); });
@@ -201,7 +199,7 @@ function renderFoot() {
   const notes = DATA.items.filter((i) => i.history_note).map((i) => `${esc(i.name_ko)}: ${esc(i.history_note)}`);
   const bad = DATA.items.filter((i) => i.error || i.stale).map((i) => `${esc(i.name_ko)}${i.error ? " (" + esc(i.error) + ")" : " (최신 데이터 아님)"}`);
   $("#foot").innerHTML = `
-    <p>갱신: ${kst} KST · 고점 = 기간 내 장중 고가 최댓값 · 하락률 = 당일 종가(또는 저가) / 고점 − 1</p>
+    <p>갱신: ${kst} KST · 고점 = 기간 내 장중 고가 최댓값 · 하락률·판정 = 당일 장중 저가 / 고점 − 1 (종가 기준은 참고용)</p>
     ${notes.length ? `<p>이력 제한: ${notes.join(" · ")}</p>` : ""}
     ${bad.length ? `<p>⚠ ${bad.join(" · ")}</p>` : ""}`;
 }

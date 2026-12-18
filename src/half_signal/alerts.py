@@ -1,9 +1,9 @@
 """Alert state machine. Always judged against the all-time-high period.
 
-Per item:
-    dd_close >  -40%  -> reset (re-arm), no message
-    dd_close <= -45%  -> WARN once
-    dd_low   <= -50%  -> HIT once (if both fire in the same run, only HIT is sent)
+All thresholds are judged on the intraday-low drawdown (dd_low). Per item:
+    dd_low >  -40%  -> reset (re-arm), no message
+    dd_low <= -45%  -> WARN once
+    dd_low <= -50%  -> HIT once (if both fire in the same run, only HIT is sent)
 First time an item is seen: record current state silently; one summary message per run.
 """
 
@@ -13,9 +13,9 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-WARN_CLOSE = -0.45
+WARN_LOW = -0.45
 HIT_LOW = -0.50
-RESET_CLOSE = -0.40
+RESET_LOW = -0.40
 
 
 @dataclass(frozen=True)
@@ -44,7 +44,7 @@ def empty_entry() -> dict:
 
 def bootstrap_entry(o: Observation) -> dict:
     hit = o.dd_low <= HIT_LOW
-    warned = hit or o.dd_close <= WARN_CLOSE
+    warned = hit or o.dd_low <= WARN_LOW
     return {"warned": warned, "hit": hit,
             "warned_at": o.asof if warned else None, "hit_at": o.asof if hit else None,
             "last_asof": o.asof}
@@ -59,14 +59,14 @@ def step(entry: dict, o: Observation) -> tuple[dict, list[Event]]:
     """
     e = dict(entry)
     events: list[Event] = []
-    if o.dd_close > RESET_CLOSE:
+    if o.dd_low > RESET_LOW:
         e.update(warned=False, hit=False, warned_at=None, hit_at=None)
     if o.dd_low <= HIT_LOW and not e["hit"]:
         e.update(hit=True, hit_at=o.asof)
         if not e["warned"]:
             e.update(warned=True, warned_at=o.asof)
         events.append(Event("HIT", o))
-    elif o.dd_close <= WARN_CLOSE and not e["warned"]:
+    elif o.dd_low <= WARN_LOW and not e["warned"]:
         e.update(warned=True, warned_at=o.asof)
         events.append(Event("WARN", o))
     e["last_asof"] = o.asof
@@ -79,13 +79,10 @@ def _fmt(x: float) -> str:
 
 def format_event(ev: Event, dashboard_url: str | None = None) -> tuple[str, str]:
     o = ev.obs
-    if ev.kind == "HIT":
-        subject = f"[반토막 신호] 🔴 도달: {o.label} 당일 저가가 역사상 고점 대비 {o.dd_low:.1%}"
-        body = (f"저가 {_fmt(o.low)} / 종가 {_fmt(o.close)} ({o.asof}) · 고점 {_fmt(o.peak)} ({o.peak_date})\n"
-                f"종가 기준 하락률 {o.dd_close:.1%}")
-    else:
-        subject = f"[반토막 신호] ⚠️ 대비: {o.label} 종가가 역사상 고점 대비 {o.dd_close:.1%}"
-        body = f"종가 {_fmt(o.close)} ({o.asof}) · 고점 {_fmt(o.peak)} ({o.peak_date})"
+    tag = "🔴 도달" if ev.kind == "HIT" else "⚠️ 대비"
+    subject = f"[반토막 신호] {tag}: {o.label} 당일 저가가 역사상 고점 대비 {o.dd_low:.1%}"
+    body = (f"저가 {_fmt(o.low)} / 종가 {_fmt(o.close)} ({o.asof}) · 고점 {_fmt(o.peak)} ({o.peak_date})\n"
+            f"참고: 종가 기준 하락률 {o.dd_close:.1%}")
     if o.etfs:
         body += "\n관련 ETF:\n" + "\n".join(f"  • {e}" for e in o.etfs)
     if dashboard_url:
@@ -98,8 +95,8 @@ def format_bootstrap_summary(obs: list[Observation], state: dict, dashboard_url:
     warn = [o for o in obs if state[o.item_id]["warned"] and not state[o.item_id]["hit"]]
     lines = [f"감시 시작: {len(obs)}개 항목 (역사상 고점 기준)"]
     lines.append("🔴 이미 -50% 도달: " + (", ".join(f"{o.label} {o.dd_low:.1%}" for o in hit) or "없음"))
-    lines.append("⚠️ 이미 -45% 아래: " + (", ".join(f"{o.label} {o.dd_close:.1%}" for o in warn) or "없음"))
-    lines.append("이 항목들은 -40% 위로 회복한 뒤 다시 하락할 때 알림이 발송됩니다.")
+    lines.append("⚠️ 이미 -45% 아래: " + (", ".join(f"{o.label} {o.dd_low:.1%}" for o in warn) or "없음"))
+    lines.append("(모두 당일 저가 기준) 이 항목들은 저가가 -40% 위로 회복한 뒤 다시 하락할 때 알림이 발송됩니다.")
     for o in hit + warn:
         if o.etfs:
             lines.append(f"{o.label} 관련 ETF: " + " / ".join(o.etfs))

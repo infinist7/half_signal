@@ -11,15 +11,24 @@ def make(rows):
     return df.set_index(pd.to_datetime(df.pop("date")))
 
 
-@pytest.mark.parametrize("dd_close,dd_low,expected", [
-    (-0.10, -0.20, "normal"),
-    (-0.40, -0.45, "near"),       # exactly -40% close -> near
-    (-0.3999, -0.45, "normal"),
-    (-0.45, -0.50, "hit"),        # exactly -50% low -> hit
-    (-0.35, -0.51, "hit"),        # hit judged on low even if close is above -40%
+@pytest.mark.parametrize("dd_low,expected", [
+    (-0.20, "normal"),
+    (-0.3999, "normal"),
+    (-0.40, "near"),       # exactly -40% low -> near
+    (-0.4999, "near"),
+    (-0.50, "hit"),        # exactly -50% low -> hit
+    (-0.75, "hit"),
 ])
-def test_level_boundaries(dd_close, dd_low, expected):
-    assert level_for(dd_close, dd_low) == expected
+def test_level_boundaries(dd_low, expected):
+    assert level_for(dd_low) == expected
+
+
+def test_level_ignores_close():
+    # close only -35% but intraday low touched -41% -> near (judged on low)
+    df = make([("2020-01-02", 100, 100, 90, 95), ("2026-12-09", 64, 66, 59, 65)])
+    r = period_result(df, None)
+    assert r.dd_close == pytest.approx(-0.35) and r.dd_low == pytest.approx(-0.41)
+    assert r.level == "near"
 
 
 def test_peak_uses_intraday_high_and_period_window():
@@ -70,3 +79,10 @@ def test_spark_is_weekly_and_bounded():
     df = pd.DataFrame({"open": 100.0, "high": 100.0, "low": 100.0, "close": 100.0}, index=idx)
     s = ath_drawdown_spark(df)
     assert len(s) == 52 and all(v == 0 for _, v in s)
+
+
+def test_spark_uses_weekly_min_low():
+    idx = pd.bdate_range("2026-11-30", "2026-12-04")  # one Mon-Fri week
+    df = pd.DataFrame({"open": 100.0, "high": 100.0, "low": [100, 70, 90, 95, 99], "close": 100.0}, index=idx)
+    s = ath_drawdown_spark(df)
+    assert s == [["2026-12-04", -0.3]]

@@ -6,7 +6,8 @@ from dataclasses import asdict, dataclass
 
 import pandas as pd
 
-NEAR_CLOSE = -0.40  # close drawdown at/below -> "near" (light red)
+# All signal levels are judged on the intraday-low drawdown (dd_low). dd_close is kept for reference only.
+NEAR_LOW = -0.40  # intraday-low drawdown at/below -> "near" (light red)
 HIT_LOW = -0.50  # intraday-low drawdown at/below -> "hit" (red)
 
 PERIODS: dict[str, int | None] = {"ath": None, "10y": 10, "5y": 5}
@@ -29,10 +30,10 @@ class PeriodResult:
         return d
 
 
-def level_for(dd_close: float, dd_low: float) -> str:
+def level_for(dd_low: float) -> str:
     if dd_low <= HIT_LOW:
         return "hit"
-    if dd_close <= NEAR_CLOSE:
+    if dd_low <= NEAR_LOW:
         return "near"
     return "normal"
 
@@ -46,7 +47,7 @@ def period_result(df: pd.DataFrame, years: int | None) -> PeriodResult:
     last = df.iloc[-1]
     dd_close = float(last["close"]) / peak - 1
     dd_low = float(last["low"]) / peak - 1
-    return PeriodResult(peak, peak_date.strftime("%Y-%m-%d"), dd_close, dd_low, level_for(dd_close, dd_low))
+    return PeriodResult(peak, peak_date.strftime("%Y-%m-%d"), dd_close, dd_low, level_for(dd_low))
 
 
 def all_periods(df: pd.DataFrame) -> dict[str, PeriodResult]:
@@ -54,7 +55,10 @@ def all_periods(df: pd.DataFrame) -> dict[str, PeriodResult]:
 
 
 def ath_drawdown_spark(df: pd.DataFrame, weeks: int = SPARK_WEEKS) -> list[list]:
-    """Weekly close drawdown vs running all-time high (high-based), last `weeks` weeks."""
-    dd = df["close"] / df["high"].cummax() - 1
-    weekly = dd.resample("W-FRI").last().dropna().iloc[-weeks:]
+    """Weekly intraday-low drawdown vs running all-time high (high-based), last `weeks` weeks.
+
+    Each point is the deepest daily-low drawdown within the week, matching the low-based signal.
+    """
+    dd = df["low"] / df["high"].cummax() - 1
+    weekly = dd.resample("W-FRI").min().dropna().iloc[-weeks:]
     return [[d.strftime("%Y-%m-%d"), round(float(v), 4)] for d, v in weekly.items()]

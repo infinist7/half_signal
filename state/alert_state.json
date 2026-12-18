@@ -33,21 +33,21 @@
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-17"
+      "last_asof": "2026-12-18"
     },
     "KOSDAQ": {
       "warned": true,
       "hit": true,
       "warned_at": "2026-12-17",
       "hit_at": "2026-12-17",
-      "last_asof": "2026-12-17"
+      "last_asof": "2026-12-18"
     },
     "KOSPI": {
       "warned": true,
       "hit": false,
       "warned_at": "2026-12-17",
       "hit_at": null,
-      "last_asof": "2026-12-17"
+      "last_asof": "2026-12-18"
     },
     "N225": {
       "warned": false,
@@ -68,7 +68,7 @@
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-17"
+      "last_asof": "2026-12-18"
     },
     "SPX": {
       "warned": false,
@@ -82,7 +82,7 @@
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-17"
+      "last_asof": "2026-12-18"
     },
     "SX5E": {
       "warned": false,
@@ -103,7 +103,7 @@
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-17"
+      "last_asof": "2026-12-18"
     }
   }
 }

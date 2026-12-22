@@ -33,7 +33,7 @@
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-18"
+      "last_asof": "2026-12-22"
     },
     "KOSDAQ": {
       "warned": true,
@@ -54,7 +54,7 @@
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-18"
+      "last_asof": "2026-12-22"
     },
     "NDX": {
       "warned": false,
@@ -68,7 +68,7 @@
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-18"
+      "last_asof": "2026-12-21"
     },
     "SPX": {
       "warned": false,
@@ -82,7 +82,7 @@
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-18"
+      "last_asof": "2026-12-22"
     },
     "SX5E": {
       "warned": false,
@@ -96,14 +96,14 @@
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-18"
+      "last_asof": "2026-12-22"
     },
     "VNI": {
       "warned": false,
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-21"
+      "last_asof": "2026-12-22"
     }
   }
 }

@@ -5,28 +5,28 @@
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-22"
+      "last_asof": "2026-12-23"
     },
     "CAC": {
       "warned": false,
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-22"
+      "last_asof": "2026-12-23"
     },
     "DAX": {
       "warned": false,
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-22"
+      "last_asof": "2026-12-23"
     },
     "FTSE": {
       "warned": false,
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-22"
+      "last_asof": "2026-12-23"
     },
     "HSI": {
       "warned": false,
@@ -40,14 +40,14 @@
       "hit": true,
       "warned_at": "2026-12-17",
       "hit_at": "2026-12-17",
-      "last_asof": "2026-12-22"
+      "last_asof": "2026-12-23"
     },
     "KOSPI": {
       "warned": true,
       "hit": false,
       "warned_at": "2026-12-17",
       "hit_at": null,
-      "last_asof": "2026-12-22"
+      "last_asof": "2026-12-23"
     },
     "N225": {
       "warned": false,
@@ -61,21 +61,21 @@
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-22"
+      "last_asof": "2026-12-23"
     },
     "NIFTY": {
       "warned": false,
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-22"
+      "last_asof": "2026-12-23"
     },
     "SPX": {
       "warned": false,
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-22"
+      "last_asof": "2026-12-23"
     },
     "SSE": {
       "warned": false,
@@ -89,7 +89,7 @@
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-22"
+      "last_asof": "2026-12-23"
     },
     "TWII": {
       "warned": false,

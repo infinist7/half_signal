@@ -12,7 +12,7 @@
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-23"
+      "last_asof": "2026-12-24"
     },
     "DAX": {
       "warned": false,
@@ -26,7 +26,7 @@
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-23"
+      "last_asof": "2026-12-24"
     },
     "HSI": {
       "warned": false,
@@ -40,14 +40,14 @@
       "hit": true,
       "warned_at": "2026-12-17",
       "hit_at": "2026-12-17",
-      "last_asof": "2026-12-23"
+      "last_asof": "2026-12-24"
     },
     "KOSPI": {
       "warned": true,
       "hit": false,
       "warned_at": "2026-12-17",
       "hit_at": null,
-      "last_asof": "2026-12-23"
+      "last_asof": "2026-12-24"
     },
     "N225": {
       "warned": false,
@@ -61,21 +61,21 @@
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-23"
+      "last_asof": "2026-12-24"
     },
     "NIFTY": {
       "warned": false,
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-23"
+      "last_asof": "2026-12-24"
     },
     "SPX": {
       "warned": false,
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-23"
+      "last_asof": "2026-12-24"
     },
     "SSE": {
       "warned": false,
@@ -89,7 +89,7 @@
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-23"
+      "last_asof": "2026-12-24"
     },
     "TWII": {
       "warned": false,

@@ -54,7 +54,7 @@
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-24"
+      "last_asof": "2026-12-25"
     },
     "NDX": {
       "warned": false,
@@ -82,7 +82,7 @@
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-24"
+      "last_asof": "2026-12-25"
     },
     "SX5E": {
       "warned": false,
@@ -103,7 +103,7 @@
       "hit": false,
       "warned_at": null,
       "hit_at": null,
-      "last_asof": "2026-12-24"
+      "last_asof": "2026-12-25"
     }
   }
 }
